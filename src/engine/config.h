@@ -28,6 +28,8 @@ public:
 
 	virtual void PossibleConfigVariables(const char *pStr, int FlagMask, POSSIBLECFGFUNC pfnCallback, void *pUserData) = 0;
 
+	virtual const SConfigVariable *FindVariable(const char *pScriptName) const = 0;
+	
 	//+KZ
 	virtual bool SaveKaizo() = 0;
 	virtual void RegisterKaizoCallback(SAVECALLBACKFUNC pfnFunc, void *pUserData) = 0;

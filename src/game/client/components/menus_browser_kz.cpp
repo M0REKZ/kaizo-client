@@ -164,7 +164,7 @@ void CMenus::RenderKaizoClientUsers(CUIRect &View, CUIRect &List, CScrollRegion 
 			const vec2 TeeRenderPos = vec2(Skin.x + Skin.w / 2.0f, Skin.y + Skin.h * 0.55f + OffsetToMid.y);
 			RenderTools()->RenderTee(pIdleState, &TeeInfo, Entry.IsAfk() ? EMOTE_BLINK : EMOTE_NORMAL, vec2(1.0f, 0.0f), TeeRenderPos);
 			Ui()->DoButtonLogic(Entry.SkinTooltipId(), 0, &Skin, BUTTONFLAG_NONE);
-			GameClient()->m_Tooltips.DoToolTip(Entry.SkinTooltipId(), &Skin, Entry.Skin());
+			Ui()->DoToolTip(Entry.SkinTooltipId(), &Skin, Entry.Skin());
 		}
         //+KZ for 0.7
         else if(Entry.m_aaSkin7[protocol7::SKINPART_BODY][0] != '\0')
@@ -205,7 +205,7 @@ void CMenus::RenderKaizoClientUsers(CUIRect &View, CUIRect &List, CScrollRegion 
 				InfoLabel.VSplitLeft(2.0f, nullptr, &InfoLabel);
 				m_CommunityIcons.Render(pIcon, CommunityIcon, true);
 				Ui()->DoButtonLogic(Entry.CommunityTooltipId(), 0, &CommunityIcon, BUTTONFLAG_NONE);
-				GameClient()->m_Tooltips.DoToolTip(Entry.CommunityTooltipId(), &CommunityIcon, pCommunity->Name());
+				Ui()->DoToolTip(Entry.CommunityTooltipId(), &CommunityIcon, pCommunity->Name());
 			}
 		}
 

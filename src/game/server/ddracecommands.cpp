@@ -18,6 +18,16 @@
 #include <game/server/save.h>
 #include <game/server/teams.h>
 
+#include <algorithm>
+
+static vec2 ClampPlacement(const CCollision *pCollision, vec2 Pos)
+{
+	// Further out a tee is killed by CEntity::GameLayerClipped anyway
+	constexpr float Margin = 200 * 32.0f;
+	return vec2(std::clamp(Pos.x, -Margin, pCollision->GetWidth() * 32.0f + Margin),
+		std::clamp(Pos.y, -Margin, pCollision->GetHeight() * 32.0f + Margin));
+}
+
 void CGameContext::ConGoLeft(IConsole::IResult *pResult, void *pUserData)
 {
 	CGameContext *pSelf = (CGameContext *)pUserData;
@@ -83,7 +93,9 @@ void CGameContext::MoveCharacter(int ClientId, int X, int Y, bool Raw)
 	if(!pChr)
 		return;
 
-	pChr->Move(vec2((Raw ? 1 : 32) * X, (Raw ? 1 : 32) * Y));
+	const float Scale = Raw ? 1.0f : 32.0f; // Scaled in float, 32 * X would overflow an int
+	pChr->Move(vec2(Scale * X, Scale * Y));
+	pChr->SetPosition(ClampPlacement(Collision(), pChr->Core()->m_Pos));
 	pChr->ResetVelocity();
 	pChr->m_DDRaceState = ERaceState::CHEATED;
 }
@@ -421,10 +433,27 @@ void CGameContext::ModifyWeapons(IConsole::IResult *pResult, void *pUserData,
 
 void CGameContext::Teleport(CCharacter *pChr, vec2 Pos)
 {
+	Pos = ClampPlacement(Collision(), Pos);
 	pChr->SetPosition(Pos);
 	pChr->m_Pos = Pos;
 	pChr->m_PrevPos = Pos;
 	pChr->m_DDRaceState = ERaceState::CHEATED;
+}
+
+void CGameContext::PracticeTeleport(CCharacter *pChr, vec2 Pos)
+{
+	CMapItemLayerTilemap *pGameLayer = m_Layers.GameLayer();
+	constexpr float OuterKillTileBoundaryDistance = 201 * 32.f;
+	const float MapWidth = (pGameLayer->m_Width * 32) + (OuterKillTileBoundaryDistance * 2.f);
+	const float MapHeight = (pGameLayer->m_Height * 32) + (OuterKillTileBoundaryDistance * 2.f);
+	Pos.x = std::clamp(Pos.x, (-OuterKillTileBoundaryDistance) + 1.f, (-OuterKillTileBoundaryDistance) + MapWidth - 1.f);
+	Pos.y = std::clamp(Pos.y, (-OuterKillTileBoundaryDistance) + 1.f, (-OuterKillTileBoundaryDistance) + MapHeight - 1.f);
+
+	Teleport(pChr, Pos);
+	pChr->ResetJumps();
+	pChr->Unfreeze();
+	pChr->ResetVelocity();
+	pChr->GetPlayer()->m_LastTeleTee.Save(pChr);
 }
 
 void CGameContext::ConToTeleporter(IConsole::IResult *pResult, void *pUserData)
