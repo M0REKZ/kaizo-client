@@ -29,6 +29,9 @@
 
 #include <algorithm>
 
+//+KZ
+extern int g_KaizoConfig_KaizoAllowInvisibleGamePng;
+
 class CSemaphore;
 
 static CVideoMode g_aFakeModes[] = {
@@ -331,9 +334,16 @@ IGraphics::CTextureHandle CGraphics_Threaded::LoadSpriteTexture(const CImageInfo
 	if(FallbackImageInfo.has_value() && IsImageSubFullyTransparent(FromImageInfo, x, y, w, h))
 	{
 		// TClient: Do not fall back to default: players intentionally use transparent custom assets (e.g. hooks/cursors).
-		log_warn("graphics", "Asset '%s' appears to be invisible", pSprite->m_pName);
-		// log_warn("graphics", "Asset '%s' appears to be invisible, falling back to default", pSprite->m_pName);
-		// return LoadSpriteTexture(FallbackImageInfo.value(), std::nullopt, pSprite);
+		// +KZ: made it optional
+		if(g_KaizoConfig_KaizoAllowInvisibleGamePng)
+		{
+			log_warn("graphics", "Asset '%s' appears to be invisible", pSprite->m_pName);
+		}
+		else
+		{
+			log_warn("graphics", "Asset '%s' appears to be invisible, falling back to default", pSprite->m_pName);
+			return LoadSpriteTexture(FallbackImageInfo.value(), std::nullopt, pSprite);
+		}
 	}
 
 	CImageInfo SpriteInfo;

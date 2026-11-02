@@ -643,6 +643,14 @@ void CMenus::RenderSettingsKaizo(CUIRect MainView)
 			Right.HSplitTop(2.0f, nullptr, &Right);
 
 			Right.HSplitTop(20.0f, &Button, &Right);
+			if(DoButton_CheckBox(&g_KaizoConfig_KaizoAllowInvisibleGamePng, Localize("Allow invisible \"game.png\" (requires reload)"), g_KaizoConfig_KaizoAllowInvisibleGamePng, &Button))
+			{
+				g_KaizoConfig_KaizoAllowInvisibleGamePng ^= 1;
+			}
+
+			Right.HSplitTop(2.0f, nullptr, &Right);
+
+			Right.HSplitTop(20.0f, &Button, &Right);
 			Ui()->DoScrollbarOption(&g_KaizoConfig_KaizoScoreboardStyle, &g_KaizoConfig_KaizoScoreboardStyle, &Button, Localize("Scoreboard style"), 0, 3, &CUi::ms_LogarithmicScrollbarScale, 0u, "");
 
 			Right.HSplitTop(2.0f, nullptr, &Right);

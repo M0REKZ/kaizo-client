@@ -108,6 +108,7 @@ MACRO_CONFIG_INT(KaizoShowPreciseAuthedState, kaizo_show_precise_authed_state, 0
 MACRO_CONFIG_INT(KaizoShowAuthedStateInGame, kaizo_show_authed_state_in_game, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show authed state color in-game")
 MACRO_CONFIG_COL(KaizoModeratorAuthedColor, kaizo_moderator_authed_color, 0x59FFE3, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Moderator authed state color")
 MACRO_CONFIG_COL(KaizoHelperAuthedColor, kaizo_helper_authed_color, 0x59FFE3, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Helper authed state color")
+MACRO_CONFIG_INT(KaizoAllowInvisibleGamePng, kaizo_allow_invisible_game_png, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Allow using empty game.png (requires reload)")
 
 //Idenfity other custom clients
 MACRO_CONFIG_INT(KaizoSendClientType, kaizo_send_client_type, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Let know other clients that we are Kaizo Client")
