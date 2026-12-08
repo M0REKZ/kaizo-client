@@ -6,7 +6,7 @@ duckicon.png by Pointer (license: CC BY 4.0)
 
 shield.png by Dune (license: CC BY-SA 3.0)
 
-rushieicon.png by Voix (license: CC BY-SA 3.0)
+rushieicon.png by Voix (license: CC BY-SA 3.0) (source: https://github.com/RushieClient/RushieClient-ddnet/blob/55ba848dc9227cd9e68b430a9d965c35b7ab0f57/data/rclient/rclient_icon.png)
 
 ascendclient.png by WarHammer (license: CC BY-ND 4.0) (source: https://github.com/WarHammer-z/AscendClientLib/blob/main/ascendclient.png)
 
