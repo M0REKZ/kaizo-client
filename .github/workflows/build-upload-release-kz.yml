@@ -16,6 +16,7 @@ jobs:
         os: [windows-latest, ubuntu-22.04]
         include:
         - os: ubuntu-22.04
+          build-args: --parallel
           cmake-path: /usr/bin/
           cmake-args: -G Ninja -DCLIENT=ON -DTOOLS=OFF -DPREFER_BUNDLED_LIBS=ON -DDISCORD_DYNAMIC=ON -Wno-error=dev
           cmake-init-env: CXXFLAGS=
@@ -23,11 +24,13 @@ jobs:
           package-file: "*-linux_x86_64.tar.xz"
           fancy: false
         - os: macOS-latest
+          build-args: --parallel
           cmake-args: -G Ninja -DTOOLS=OFF -DPRECOMPILE_HEADERS=OFF -DDISCORD=ON -DPREFER_BUNDLED_LIBS=ON -DCMAKE_SYSTEM_IGNORE_PATH=/usr/lib -DCMAKE_FIND_FRAMEWORK=LAST
           cmake-init-env: CXXFLAGS=
           package-file: "*-macos.dmg"
           fancy: false
         - os: windows-latest
+          build-args: --parallel
           cmake-args: -A x64
         #  cmake-init-env: CXXFLAGS=/WX LDFLAGS=/WX
           package-file: "*-win64.zip"
@@ -76,7 +79,7 @@ jobs:
         mkdir release
         cd release
         ${{ matrix.cmake-path }}cmake -E env ${{ matrix.cmake-init-env }} ${{ matrix.cmake-path }}cmake ${{ matrix.cmake-args }} -DCMAKE_BUILD_TYPE=Release -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=. ..
-        ${{ matrix.cmake-path }}cmake --build . --config Release --target everything --parallel "$(nproc 2>/dev/null || sysctl -n hw.ncpu)" ${{ matrix.build-args }}
+        ${{ matrix.cmake-path }}cmake --build . --config Release --target everything ${{ matrix.build-args }}
 
     - name: Package
       run: |
