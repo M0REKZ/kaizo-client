@@ -171,7 +171,7 @@ function build_for_type() {
 		cd "${BUILD_FOLDER}/$ANDROID_SUB_BUILD_DIR/$1"
 		# We want word splitting
 		# shellcheck disable=SC2086
-		cmake --build . --target game-client game-server $BUILD_FLAGS
+		cmake --build . --target game-client game-server --parallel $BUILD_FLAGS
 	)
 }
 
