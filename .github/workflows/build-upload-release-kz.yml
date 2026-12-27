@@ -31,7 +31,7 @@ jobs:
           fancy: false
         - os: windows-latest
           #build-args: --parallel
-          cmake-args: -A x64
+          cmake-args: -A x64 -DTOOLS=OFF
         #  cmake-init-env: CXXFLAGS=/WX LDFLAGS=/WX
           package-file: "*-win64.zip"
           fancy: false
