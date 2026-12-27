@@ -95,7 +95,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   build-android:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
@@ -141,7 +141,10 @@ jobs:
       env:
         TW_KEY_NAME: /home/runner/DDNet.jks
         TW_KEY_ALIAS: DDNet-Key
+        JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
       run: |
+        export PATH="$JAVA_HOME/bin:$PATH"
+        java -version
         export TW_KEY_PW="$(openssl rand -base64 32)"
         keytool -genkey -v -keystore "$TW_KEY_NAME" -keyalg RSA -keysize 2048 -validity 10000 -alias "$TW_KEY_ALIAS" -storepass "$TW_KEY_PW" -dname "CN=DDNet CI, OU=DDNet, O=DDNet"
         export ANDROID_HOME="/home/runner/Android/Sdk"
