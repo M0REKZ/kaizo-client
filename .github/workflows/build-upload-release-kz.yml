@@ -22,11 +22,12 @@ jobs:
           gtest-env: GTEST_FILTER=-*SQLite*
           package-file: "*-linux_x86_64.tar.xz"
           fancy: false
-        #- os: macOS-latest
-        #  cmake-args: -G Ninja
-        #  cmake-init-env: CXXFLAGS=
-        #  package-file: "*-macos.dmg"
-        #  fancy: false
+        - os: macOS-latest
+          build-args: --parallel "$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+          cmake-args: -G Ninja -DTOOLS=OFF -DPRECOMPILE_HEADERS=OFF -DDISCORD=ON -DPREFER_BUNDLED_LIBS=ON -DCMAKE_SYSTEM_IGNORE_PATH=/usr/lib -DCMAKE_FIND_FRAMEWORK=LAST
+          cmake-init-env: CXXFLAGS=
+          package-file: "*-macos.dmg"
+          fancy: false
         - os: windows-latest
           cmake-args: -A x64
         #  cmake-init-env: CXXFLAGS=/WX LDFLAGS=/WX
