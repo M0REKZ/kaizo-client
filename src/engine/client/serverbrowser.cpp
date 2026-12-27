@@ -2437,7 +2437,7 @@ void CServerBrowser::CleanFilters()
 	// Keep filters if we failed to load any communities
 	if(Communities().empty())
 		return;
-	FavoriteCommunitiesFilter().Clean(Communities());
+	// FavoriteCommunitiesFilter().Clean(Communities()); // Pointer31 commented this line, very epic fix
 	CommunitiesFilter().Clean(Communities());
 	CountriesFilter().Clean(Communities());
 	TypesFilter().Clean(Communities());
