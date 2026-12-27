@@ -23,7 +23,6 @@ jobs:
           package-file: "*-linux_x86_64.tar.xz"
           fancy: false
         - os: macOS-latest
-          build-args: --parallel "$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
           cmake-args: -G Ninja -DTOOLS=OFF -DPRECOMPILE_HEADERS=OFF -DDISCORD=ON -DPREFER_BUNDLED_LIBS=ON -DCMAKE_SYSTEM_IGNORE_PATH=/usr/lib -DCMAKE_FIND_FRAMEWORK=LAST
           cmake-init-env: CXXFLAGS=
           package-file: "*-macos.dmg"
@@ -77,7 +76,7 @@ jobs:
         mkdir release
         cd release
         ${{ matrix.cmake-path }}cmake -E env ${{ matrix.cmake-init-env }} ${{ matrix.cmake-path }}cmake ${{ matrix.cmake-args }} -DCMAKE_BUILD_TYPE=Release -DDOWNLOAD_GTEST=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=. ..
-        ${{ matrix.cmake-path }}cmake --build . --config Release --target everything ${{ matrix.build-args }}
+        ${{ matrix.cmake-path }}cmake --build . --config Release --target everything --parallel "$(nproc 2>/dev/null || sysctl -n hw.ncpu)" ${{ matrix.build-args }}
 
     - name: Package
       run: |
