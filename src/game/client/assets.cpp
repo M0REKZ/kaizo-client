@@ -1,3 +1,7 @@
+
+#include <generated/client_data.h>
+#include <generated/client_data7.h>
+
 #include "gameclient.h"
 
 #include <base/str.h>
@@ -5,9 +9,6 @@
 #include <engine/graphics.h>
 #include <engine/image.h>
 #include <engine/storage.h>
-
-#include <generated/client_data.h>
-#include <generated/client_data7.h>
 
 CGameClient::CImageAsset CGameClient::LoadAssetFromPath(const char *pPath, bool AsDir, int AssetId, const char *pDirectory) const
 {
